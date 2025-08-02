@@ -1,0 +1,59 @@
+﻿@model PRG4_Latihan_Quiz_003.Models.SparepartModel
+@{
+    ViewData["Title"] = "Edit Sparepart";
+}
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Edit Sparepart</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-controller="Sparepart" asp-action="Edit" method="post">
+
+                            <div class="form-group">
+                                <label asp-for="partNumber" class="control-label"> Sparepart Number</label>
+                                <input asp-for="partNumber" class="form-control" name="partNumber" readonly />
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="partDesc" class="control-label">Sparepart deskripsi</label>
+                                <input asp-for="partDesc" class="form-control" name="partDesc" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="idMobil">Pilih Mobil</label>
+                                <select class="form-control" id="idMobil" name="idMobil">
+                                    <option value="">Pilih Mobil</option>
+                                    @foreach (var jenis in ViewBag.MobilList)
+                                    {
+                                        <option value="@jenis.Id" selected="@(jenis.Id == Model.idMobil)">@jenis.NamaMobil</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="stok" class="control-label">Stok</label>
+                                <input asp-for="stok" class="form-control" />
+                            </div>
+
+                            <div class="form-group">
+
+                                <input asp-for="status" type="hidden" value="Aktif" class="form-control" />
+
+                                <span asp-validation-for="status" class="text-danger"></span>
+                            </div>
+
+                            <br />
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

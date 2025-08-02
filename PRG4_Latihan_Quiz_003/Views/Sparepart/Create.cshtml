@@ -1,0 +1,55 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model PRG4_Latihan_Quiz_003.Models.SparepartModel
+@{
+    ViewData["Title"] = "Tambah Sparepart";
+}
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Tambah Sparepart</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-controller="Sparepart" asp-action="Create" method="post">
+                            <div class="form-group">
+                                <label asp-for="partNumber" class="control-label">Sparepart Number</label>
+                                <input asp-for="partNumber" class="form-control" />
+                                <span asp-validation-for="partNumber" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="partDesc" class="control-label">Sparepart Deskripsi</label>
+                                <input asp-for="partDesc" class="form-control" />
+                                <span asp-validation-for="partDesc" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Nama Mobil</label>
+                                <select asp-for="idMobil" class="form-control" style="height: 55px;">
+                                    <option value="0">Pilih Mobil</option>
+                                    @foreach (var mobil in ViewBag.MobilList)
+                                    {
+                                        <option value="@mobil.Id">@mobil.NamaMobil</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="idMobil" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="stok" class="control-label">Stok</label>
+                                <input asp-for="stok" class="form-control" />
+                                <span asp-validation-for="stok" class="text-danger"></span>
+                            </div>
+                         
+                            <br />
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
